@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Blue-Eyed Dream</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        romantic: {
+                            pink: '#ffb6c1',
+                            rose: '#ff69b4',
+                            blush: '#f8a5c2',
+                            mauve: '#d8bfd8',
+                            lavender: '#e6e6fa',
+                            pearl: '#f8f8ff',
+                            champagne: '#f7e7ce',
+                            gold: '#ffd700'
+                        }
+                    },
+                    fontFamily: {
+                        'dancing': ['"Dancing Script"', 'cursive'],
+                        'playfair': ['"Playfair Display"', 'serif'],
+                        'montserrat': ['Montserrat', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float2': 'float 8s ease-in-out infinite',
+                        'float3': 'float 10s ease-in-out infinite',
+                        'pulse-slow': 'pulse 6s infinite',
+                        'heartbeat': 'heartbeat 1.5s ease-in-out infinite',
+                        'sparkle': 'sparkle 1.5s ease-in-out infinite alternate',
+                        'fadeInUp': 'fadeInUp 1s ease-out forwards',
+                        'scaleIn': 'scaleIn 0.8s ease-out forwards',
+                        'slideInLeft': 'slideInLeft 1s ease-out forwards',
+                        'slideInRight': 'slideInRight 1s ease-out forwards',
+                        'fadeOutDown': 'fadeOutDown 0.8s ease-in forwards',
+                        'zoomIn': 'zoomIn 0.8s ease-out forwards',
+                        'bounceOnce': 'bounceOnce 0.6s ease-out',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        heartbeat: {
+                            '0%': { transform: 'scale(1)' },
+                            '25%': { transform: 'scale(1.1)' },
+                            '50%': { transform: 'scale(1)' },
+                            '75%': { transform: 'scale(1.1)' },
+                            '100%': { transform: 'scale(1)' },
+                        },
+                        sparkle: {
+                            '0%, 100%': { opacity: '0.5', transform: 'scale(1)' },
+                            '50%': { opacity: '1', transform: 'scale(1.1)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        scaleIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.8)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' },
+                        },
+                        slideInLeft: {
+                            '0%': { opacity: '0', transform: 'translateX(-50px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' },
+                        },
+                        slideInRight: {
+                            '0%': { opacity: '0', transform: 'translateX(50px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' },
+                        },
+                        fadeOutDown: {
+                            '0%': { opacity: '1', transform: 'translateY(0)' },
+                            '100%': { opacity: '0', transform: 'translateY(20px)' },
+                        },
+                        zoomIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.5)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' },
+                        },
+                        bounceOnce: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/css">
+        /* Romantic diamonds with shimmer */
+        .bg-diamonds {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffb6c1' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .text-stroke {
+            -webkit-text-stroke: 1px #fff0f5; /* Romantic pink stroke */
+            text-stroke: 1px #fff0f5;
+        }
+        
+        @keyframes confetti {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            opacity: 0;
+            animation: confetti 5s linear forwards;
+        }
+        
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+            75% { transform: translateX(-10px); }
+            100% { transform: translateX(0); }
+        }
+        
+        .animate-shake {
+            animation: shake 0.5s;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Ensure body and html are not fixed height */
+        body, html {
+            height: auto;
+            min-height: 100vh;
+        }
+        
+        .flex-container {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        /* Page section styling for transitions */
+        .page-section {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 1rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            position: absolute;
+            top: 0;
+            left: 0;
+            min-height: 100%;
+            align-items: center;
+            padding-top: 80px;
+            padding-bottom: 80px;
+        }
+
+        .page-section.active {
+            opacity: 1;
+            transform: translateY(0);
+            position: relative;
+        }
+
+        /* Romantic card style */
+        .card-style {
+            max-width: 2xl;
+            width: 100%;
+            background-color: rgba(255, 182, 193, 0.15); /* Romantic pink with opacity */
+            backdrop-filter: blur(8px);
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 1s ease;
+            margin-top: 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Message box styling */
+        .message-box {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(255, 105, 180, 0.9); /* Romantic rose */
+            color: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            text-align: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease-out;
+            max-width: 80%;
+            box-shadow: 0 0 30px rgba(255, 192, 203, 0.7); /* Pink glow */
+            border: 2px solid #ff69b4;
+            font-family: 'Playfair Display', serif;
+        }
+        .message-box.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        /* Romantic gradient backgrounds */
+        .romantic-gradient-1 {
+            background: linear-gradient(135deg, #ffb6c1 0%, #ff69b4 50%, #d8bfd8 100%);
+        }
+        
+        .romantic-gradient-2 {
+            background: linear-gradient(135deg, #f8a5c2 0%, #e6e6fa 50%, #d8bfd8 100%);
+        }
+        
+        .romantic-gradient-3 {
+            background: linear-gradient(135deg, #f8f8ff 0%, #ffb6c1 50%, #ff69b4 100%);
+        }
+        
+        .romantic-gradient-4 {
+            background: linear-gradient(135deg, #f7e7ce 0%, #ffb6c1 50%, #d8bfd8 100%);
+        }
+    </style>
+</head>
+<body class="romantic-gradient-1 bg-diamonds font-montserrat text-romantic-pearl relative overflow-x-hidden">
+    <!-- Floating romantic elements -->
+    <div class="fixed top-1/4 left-1/4 text-6xl opacity-30 animate-float pointer-events-none">💖</div>
+    <div class="fixed top-1/3 right-1/3 text-5xl opacity-40 animate-float2 pointer-events-none">🌹</div>
+    <div class="fixed bottom-1/4 right-1/4 text-7xl opacity-30 animate-float3 pointer-events-none">✨</div>
+    <div class="fixed bottom-1/3 left-1/4 text-5xl opacity-35 animate-float pointer-events-none" style="animation-delay: 2s;">💕</div>
+    
+    <!-- Main content container for pages -->
+    <div class="flex-container">
+
+        <!-- Page 1: Greeting & Mood -->
+        <div id="page1" class="page-section active">
+            <div class="card-style animate-scaleIn">
+                <div class="relative h-60 romantic-gradient-2 flex items-center justify-center overflow-hidden">
+                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1934&q=80')] bg-cover bg-center opacity-40 animate-pulse-slow"></div>
+                    <h1 class="text-5xl md:text-6xl font-dancing font-bold text-center relative z-10 text-romantic-pearl animate-heartbeat drop-shadow-lg">
+                        A Special Day Begins...
+                    </h1>
+                </div>
+                
+                <div class="p-8 md:p-10 text-center">
+                    <p class="text-xl md:text-2xl leading-relaxed mb-8 space-y-6 text-romantic-pearl animate-fadeInUp" style="animation-delay: 0.2s;">
+                        Morning, bestie! How are you doing today, my bestie?
+                    </p>
+                    
+                    <div class="flex justify-center space-x-6 mt-8">
+                        <button id="fineBtn" class="px-8 py-3 bg-gradient-to-r from-romantic-rose to-romantic-blush rounded-full text-xl font-playfair font-semibold shadow-lg hover:shadow-xl hover:scale-105 transform transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-romantic-pink focus:ring-opacity-50 text-romantic-pearl animate-bounceOnce">
+                            I'm fine, my dear!
+                        </button>
+                        <button id="notFineBtn" class="px-8 py-3 bg-gradient-to-r from-romantic-lavender to-romantic-mauve rounded-full text-xl font-playfair font-semibold shadow-lg hover:shadow-xl transform transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-romantic-pink focus:ring-opacity-50 text-romantic-pearl animate-bounceOnce" style="animation-delay: 0.2s;">
+                            Not fine...
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 2: Birthday Wish -->
+        <div id="page2" class="page-section">
+            <div class="card-style">
+                <div class="relative h-60 romantic-gradient-3 flex items-center justify-center overflow-hidden">
+                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')] bg-cover bg-center opacity-40 animate-pulse-slow"></div>
+                    <h1 class="text-5xl md:text-6xl font-dancing font-bold text-center relative z-10 text-romantic-pearl animate-heartbeat drop-shadow-lg">
+                        Happy Birthday!
+                    </h1>
+                </div>
+                
+                <div class="p-8 md:p-10 text-center">
+                    <p class="text-xl md:text-2xl leading-relaxed mb-8 text-romantic-pearl animate-fadeInUp" style="animation-delay: 0.2s; font-family: 'Playfair Display', serif;">
+                       Happy birthday, bestie! 💖 I'm so lucky to have you in my life — your light, your laughter, your crazy energy, all of it. Here's to a year full of unforgettable memories, new adventures, and everything that makes you smile. You're truly one of a kind, and I'm so grateful for you always. Love you endlessly! 💫
+                    </p>
+                    <p class="italic font-dancing text-romantic-pearl animate-fadeInUp" style="animation-delay: 0.4s;">
+                        "Every year with you is my favorite, but this one, as you embrace your twenties, feels especially magical."
+                    </p>
+                    
+                    <button id="nextMoreBtn" class="mt-10 px-8 py-3 bg-gradient-to-r from-romantic-pink to-romantic-rose rounded-full text-xl font-playfair font-semibold shadow-lg hover:shadow-xl hover:scale-105 transform transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-white focus:ring-opacity-50 text-romantic-pearl animate-bounceOnce">
+                        Click next to see more...
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 3: Travel Wish & Website Love -->
+        <div id="page3" class="page-section">
+            <div class="card-style">
+                <div class="relative h-60 romantic-gradient-4 flex items-center justify-center overflow-hidden">
+                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1507525428034-b723cf96122e?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')] bg-cover bg-center opacity-40 animate-pulse-slow"></div>
+                    <h1 class="text-5xl md:text-6xl font-dancing font-bold text-center relative z-10 text-romantic-pearl animate-heartbeat drop-shadow-lg">
+                        Take care, bestie!
+                    </h1>
+                </div>
+                
+                <div class="p-8 md:p-10 text-center">
+                    <p class="text-xl md:text-2xl leading-relaxed mb-8 text-romantic-pearl animate-fadeInUp" style="animation-delay: 0.2s; font-family: 'Playfair Display', serif;">
+                        Stay safe and don't forget to spam me with updates like always. You already know life's more fun with your chaos in it, so don't be gone too long! Love yaaa! 💕
+                    </p>
+                    <p class="text-xl md:text-2xl leading-relaxed mb-8 text-romantic-pearl animate-fadeInUp" style="animation-delay: 0.4s; font-family: 'Playfair Display', serif;">
+                        And don't worry, my bestie, your special gifts will be waiting for you when we're back home. I hope you love them, just as much as I hope you love this little website I made for you!
+                    </p>
+                    
+                    <div class="flex justify-center space-x-6 mt-8">
+                        <button id="loveWebsiteYesBtn" class="px-8 py-3 bg-gradient-to-r from-romantic-champagne to-romantic-gold rounded-full text-xl font-playfair font-semibold shadow-lg hover:shadow-xl hover:scale-105 transform transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-romantic-pink focus:ring-opacity-50 text-romantic-pearl animate-bounceOnce">
+                            Yes, I love it!
+                        </button>
+                        <button id="loveWebsiteNoBtn" class="px-8 py-3 bg-gradient-to-r from-romantic-lavender to-romantic-mauve rounded-full text-xl font-playfair font-semibold shadow-lg hover:shadow-xl transform transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-romantic-pink focus:ring-opacity-50 text-romantic-pearl animate-bounceOnce" style="animation-delay: 0.2s;">
+                            No, not really...
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 4: Forever Question -->
+        <div id="page4" class="page-section">
+            <div class="card-style">
+                <div class="relative h-60 bg-gradient-to-r from-romantic-rose to-romantic-mauve flex items-center justify-center overflow-hidden">
+                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1529124796987-a2f00a45d045?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')] bg-cover bg-center opacity-40 animate-pulse-slow"></div>
+                    <h1 class="text-5xl md:text-6xl font-dancing font-bold text-center relative z-10 text-romantic-pearl animate-heartbeat drop-shadow-lg">
+                        My Eternal Question
+                    </h1>
+                </div>
+                
+                <div class="p-8 md:p-10 text-center">
+                    <p class="text-xl md:text-2xl leading-relaxed mb-8 text-romantic-pearl animate-fadeInUp" style="animation-delay: 0.2s; font-family: 'Playfair Display', serif;">
+                        My person, my peace, my everyday chaos—you're everything a best friend should be.
+                    </p>
+                    
+                    <div id="questionSection" class="mt-12">
+                        <div id="foreverQuestion" class="font-dancing text-4xl md:text-5xl text-center mb-8 text-romantic-pearl transition-all duration-500 animate-zoomIn" style="animation-delay: 0.4s;">
+                            Besties forever, right? No backing out now. 💅💖
+                        </div>
+                        
+                        <div class="flex justify-center space-x-6">
+                            <button id="foreverYesBtn" class="px-8 py-3 bg-gradient-to-r from-romantic-gold to-romantic-champagne rounded-full text-xl font-playfair font-semibold shadow-lg hover:shadow-xl hover:scale-105 transform transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-white focus:ring-opacity-50 text-romantic-pearl animate-bounceOnce" style="animation-delay: 0.6s;">
+                                Absolutely Yes!
+                            </button>
+                            <button id="foreverNoBtn" class="px-8 py-3 bg-gradient-to-r from-romantic-lavender to-romantic-mauve rounded-full text-xl font-playfair font-semibold shadow-lg hover:shadow-xl transform transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-white focus:ring-opacity-50 text-romantic-pearl relative animate-bounceOnce" style="animation-delay: 0.8s;">
+                                <span id="foreverNoText">No</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div> <!-- End of flex-container -->
+    
+    <!-- Final Message (hidden initially) -->
+    <div id="finalMessage" class="fixed inset-0 flex items-center justify-center bg-romantic-rose bg-opacity-90 z-50 opacity-0 pointer-events-none transition-opacity duration-1000">
+        <div class="text-center max-w-2xl p-8 text-romantic-pearl">
+            <div class="text-5xl md:text-7xl font-dancing font-bold mb-6 animate-heartbeat text-white drop-shadow-lg">
+                I Love You Bestie! 💖
+            </div>
+            <p class="text-2xl md:text-3xl mb-8 animate-fadeInUp" style="animation-delay: 0.5s; font-family: 'Playfair Display', serif;">
+                See you soon.
+            </p>
+            <div class="mt-12 text-6xl animate-sparkle">✨</div>
+        </div>
+    </div>
+
+    <!-- Message Box for temporary messages -->
+    <div id="messageBox" class="message-box">
+        <p id="messageBoxText" class="text-xl md:text-2xl font-playfair mb-4"></p>
+        <button id="messageBoxCloseBtn" class="px-6 py-2 bg-romantic-rose hover:bg-romantic-pink rounded-full text-white font-semibold shadow-md transition-all duration-300">
+            Okay!
+        </button>
+    </div>
+    
+    <!-- Kiss button (appears after final message) -->
+    <div id="kissBtn" class="fixed bottom-8 right-8 bg-romantic-rose hover:bg-romantic-pink text-white w-16 h-16 rounded-full flex items-center justify-center text-3xl shadow-xl transform hover:scale-110 transition-all duration-300 cursor-pointer opacity-0 pointer-events-none z-50">
+        😘
+    </div>
+    
+    <!-- Scroll to top button -->
+    <button id="scrollToTop" class="fixed bottom-8 left-8 bg-romantic-rose bg-opacity-50 hover:bg-opacity-70 text-white w-12 h-12 rounded-full flex items-center justify-center text-2xl shadow-xl transform hover:scale-110 transition-all duration-300 cursor-pointer z-40 opacity-0">
+        ⬆️
+    </button>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Page Elements ---
+            const page1 = document.getElementById('page1');
+            const page2 = document.getElementById('page2');
+            const page3 = document.getElementById('page3');
+            const page4 = document.getElementById('page4');
+            const allPages = [page1, page2, page3, page4];
+
+            // --- Buttons ---
+            const fineBtn = document.getElementById('fineBtn');
+            const notFineBtn = document.getElementById('notFineBtn');
+            const nextMoreBtn = document.getElementById('nextMoreBtn');
+            const loveWebsiteYesBtn = document.getElementById('loveWebsiteYesBtn');
+            const loveWebsiteNoBtn = document.getElementById('loveWebsiteNoBtn');
+            const foreverYesBtn = document.getElementById('foreverYesBtn');
+            const foreverNoBtn = document.getElementById('foreverNoBtn');
+            const foreverNoText = document.getElementById('foreverNoText');
+
+            // --- Other UI Elements ---
+            const finalMessage = document.getElementById('finalMessage');
+            const kissBtn = document.getElementById('kissBtn');
+            const scrollToTopBtn = document.getElementById('scrollToTop');
+            const messageBox = document.getElementById('messageBox');
+            const messageBoxText = document.getElementById('messageBoxText');
+            const messageBoxCloseBtn = document.getElementById('messageBoxCloseBtn');
+
+            // --- State Variables ---
+            let foreverNoClicks = 0;
+            const romanticForeverPhrases = [
+                "Are you truly sure, my dear?",
+                "My heart aches without your 'yes'!",
+                "You wouldn't break my heart, would you?",
+                "Just one more thought, my love...",
+                "You're my guiding star!",
+                "My world revolves around you.",
+                "Please say yes, my sweet.",
+                "You complete my universe.",
+                "My soul belongs to yours.",
+                "Forever and always, say it with me!"
+            ];
+            
+            // --- Helper Functions ---
+
+            /**
+             * Shows a specific page with a fade-in-up animation and hides all others.
+             * @param {HTMLElement} pageToShow - The page element to display.
+             */
+            function showPage(pageToShow) {
+                // Hide all pages with fade-out-down animation
+                allPages.forEach(page => {
+                    if (page.classList.contains('active')) {
+                        page.classList.remove('active');
+                        page.classList.add('animate-fadeOutDown');
+                        // Remove animation class after it completes
+                        setTimeout(() => {
+                            page.classList.remove('animate-fadeOutDown');
+                            page.style.display = 'none'; // Hide completely after animation
+                        }, 800); // Match fadeOutDown duration
+                    } else {
+                        page.style.display = 'none'; // Ensure non-active pages are hidden
+                    }
+                });
+
+                // Show the target page with fade-in-up animation
+                setTimeout(() => {
+                    pageToShow.style.display = 'flex'; // Make it visible for animation
+                    pageToShow.classList.add('active');
+                    // Add scaleIn animation to the card within the new page
+                    const card = pageToShow.querySelector('.card-style');
+                    if (card) {
+                        card.classList.remove('animate-scaleIn'); // Reset animation
+                        void card.offsetWidth; // Trigger reflow
+                        card.classList.add('animate-scaleIn');
+                    }
+                }, 400); // Delay showing new page until old one fades out slightly
+                
+                // Scroll to top of the new page content
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            /**
+             * Displays a temporary message box.
+             * @param {string} message - The text to display.
+             * @param {boolean} stayOnPage - If true, the message box close button will just close the box. If false, it will also navigate to page 1.
+             */
+            function showMessageBox(message, stayOnPage = true) {
+                messageBoxText.textContent = message;
+                messageBox.classList.add('show');
+                messageBoxCloseBtn.onclick = () => {
+                    messageBox.classList.remove('show');
+                    if (!stayOnPage) {
+                        showPage(page1); // Go back to the first page if not staying
+                    }
+                };
+            }
+
+            // --- Event Listeners ---
+
+            // Page 1 Buttons
+            fineBtn.addEventListener('click', function() {
+                showPage(page2);
+            });
+
+            notFineBtn.addEventListener('click', function() {
+                showMessageBox("Don't worry, bestie. Today is your special day, you will be well! Just focus on the magic ahead. ❤️", true);
+            });
+
+            // Page 2 Button
+            nextMoreBtn.addEventListener('click', function() {
+                showPage(page3);
+            });
+
+            // Page 3 Buttons
+            loveWebsiteYesBtn.addEventListener('click', function() {
+                showPage(page4);
+            });
+
+            loveWebsiteNoBtn.addEventListener('click', function() {
+                showMessageBox("Oh no! The website pages are not complete yet, my love! I'm still working on making it perfect for you. Please give it another chance! 😉", true);
+            });
+
+            // Page 4 Buttons (Forever Question)
+            foreverYesBtn.addEventListener('click', showFinalMessage);
+
+            foreverNoBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                foreverNoClicks++;
+                
+                // Shake animation for the question section
+                const questionSection = document.getElementById('questionSection');
+                if (questionSection) {
+                    questionSection.classList.add('animate-shake');
+                    setTimeout(() => {
+                        questionSection.classList.remove('animate-shake');
+                    }, 500);
+                }
+                
+                // Change text on the 'No' button
+                if (foreverNoClicks <= romanticForeverPhrases.length) {
+                    foreverNoText.textContent = romanticForeverPhrases[foreverNoClicks - 1];
+                } else {
+                    foreverNoText.textContent = "Okay, my heart can't take it, YES!";
+                }
+                
+                // Increase 'Yes' button size
+                const scale = 1 + (foreverNoClicks * 0.1);
+                foreverYesBtn.style.transform = `scale(${Math.min(scale, 2.5)})`;
+                
+                // Move 'No' button randomly
+                const maxMove = 60 + (foreverNoClicks * 20); // Increased movement
+                const randomX = Math.random() * maxMove * 2 - maxMove;
+                const randomY = Math.random() * maxMove * 2 - maxMove;
+                foreverNoBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+                
+                // Make 'Yes' more attractive after a few 'No' clicks
+                if (foreverNoClicks > 3) {
+                    foreverYesBtn.textContent = `Say YES! (My heart beats for you ${foreverNoClicks}x more!)`;
+                    foreverYesBtn.classList.add('animate-pulse');
+                    foreverYesBtn.classList.add('bg-gradient-to-r', 'from-romantic-pink', 'to-romantic-rose'); // Make it pop more
+                    foreverYesBtn.classList.remove('from-romantic-gold', 'to-romantic-champagne'); // Remove original colors
+                }
+                
+                // If clicked too many times, force yes
+                if (foreverNoClicks > romanticForeverPhrases.length + 3) {
+                    showFinalMessage();
+                }
+            });
+
+            // Make 'No' button run away on hover after first click (for forever question)
+            foreverNoBtn.addEventListener('mouseenter', function() {
+                if (foreverNoClicks > 0) {
+                    const maxMove = 120; // Increased evasion
+                    const randomX = Math.random() * maxMove * 2 - maxMove;
+                    const randomY = Math.random() * maxMove * 2 - maxMove;
+                    foreverNoBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+                }
+            });
+            
+            // --- Final Message & Confetti ---
+            function createConfetti() {
+                const colors = ['#ffb6c1', '#ff69b4', '#d8bfd8', '#e6e6fa', '#f8a5c2', '#f8f8ff', '#ffd700', '#f7e7ce']; // Romantic color palette
+                const container = document.body;
+                
+                for (let i = 0; i < 100; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 5 + 's';
+                    confetti.style.width = 10 + Math.random() * 10 + 'px';
+                    confetti.style.height = 10 + Math.random() * 10 + 'px';
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    container.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 5000);
+                }
+            }
+            
+            function showFinalMessage() {
+                // Hide current active page with a shrinking effect
+                const activePage = document.querySelector('.page-section.active');
+                if (activePage) {
+                    activePage.style.opacity = '0';
+                    activePage.style.transform = 'scale(0.8)';
+                    activePage.style.pointerEvents = 'none';
+                    setTimeout(() => {
+                        activePage.style.display = 'none';
+                        activePage.style.transform = 'scale(1)'; // Reset transform for next time
+                    }, 1000); // Match transition duration
+                }
+                
+                // Show final message
+                finalMessage.style.opacity = '1';
+                finalMessage.style.pointerEvents = 'auto';
+                
+                // Create confetti explosion
+                createConfetti();
+                setTimeout(createConfetti, 300);
+                setTimeout(createConfetti, 600);
+                
+                // Show kiss button after delay
+                setTimeout(() => {
+                    kissBtn.style.opacity = '1';
+                    kissBtn.style.pointerEvents = 'auto';
+                }, 2000);
+            }
+            
+            // Kiss button sends virtual kiss
+            kissBtn.addEventListener('click', function() {
+                const kiss = document.createElement('div');
+                kiss.textContent = '💋';
+                kiss.className = 'text-4xl absolute animate-float';
+                // Position kiss starting from the kiss button
+                const rect = kissBtn.getBoundingClientRect();
+                kiss.style.left = `${rect.left + rect.width / 2 - 20}px`; // Center it roughly
+                kiss.style.top = `${rect.top - 20}px`; // Above the button
+                document.body.appendChild(kiss);
+                
+                setTimeout(() => {
+                    kiss.remove();
+                }, 3000);
+            });
+            
+            // --- Scroll to Top Button ---
+            scrollToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Show scroll to top button when scrolling down
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    scrollToTopBtn.classList.remove('opacity-0');
+                } else {
+                    scrollToTopBtn.classList.add('opacity-0');
+                }
+            });
+
+            // --- Initial Setup ---
+            // Hide all pages initially except the first one
+            allPages.forEach(page => {
+                if (page.id !== 'page1') {
+                    page.style.display = 'none';
+                }
+            });
+            // Ensure page1 is active and animated on load
+            page1.classList.add('active');
+        });
+    </script>
+</body>
+</html>
